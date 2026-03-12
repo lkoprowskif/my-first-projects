@@ -1,0 +1,87 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #0b006e;
+  line-height: 1.6;
+}
+
+/* ======= TOPO / MENU ======= */
+.topo {
+  background: #0b3d91;
+  padding: 24px;
+  text-align: center;
+}
+
+.nav {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.nav a {
+  color: #ffffff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.nav a:hover,
+.nav a.ativo {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ======= CONTEÚDO PRINCIPAL ======= */
+.conteudo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+  padding: 60px 10%;
+}
+
+.texto {
+  max-width: 600px;
+}
+
+.texto h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #0b3d91;
+}
+
+.texto h2 {
+  margin-top: 24px;
+  margin-bottom: 10px;
+  color: #0b3d91;
+}
+
+.texto p {
+  color: #0b3d91;
+  margin-bottom: 20px;
+}
+
+.texto ul {
+  list-style: disc inside;
+  color: #0b3d91;
+}
+
+/* ======= FOTO ======= */
+.foto img {
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(11, 61, 145, 0.5);
+}
+
+/* ======= RODAPÉ ======= */
+.rodape {
+  text-align: center;
+  padding: 16px;
+  color: #a1a1aa;
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matemática - Larissa Koprowski Ferreira</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #ADD8E6;
+      color: #000;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ======= CANVAS DAS PARTÍCULAS ======= */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* ======= TOPO / MENU ======= */
+    .topo {
+      background: #87CEEB;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .nav {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .nav a:hover,
+    .nav a.ativo {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .topo h1 {
+      color: #fff;
+      font-size: 1.8rem;
+    }
+
+    /* ======= CARD DE INFORMAÇÕES ======= */
+    .container {
+      width: 75%;
+      max-width: 900px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    h2 {
+      margin-top: 20px;
+      margin-bottom: 10px;
+      color: #000;
+    }
+
+    ul {
+      list-style-type: disc;
+      margin-left: 25px;
+      margin-bottom: 20px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .rodape {
+      text-align: center;
+      padding: 16px;
+      color: #000;
+      font-size: 14px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: 90%;
+        padding: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="particulas"></canvas>
+
+  <header class="topo">
+    <nav class="nav">
+      <a href="Principal.html">Menu Principal</a>
+      <a href="Hobbies.html">Meus Hobbies</a>
+      <a href="Currículo.html" class="ativo">Meu Currículo</a>
+      <a href="index.html">Disciplinas</a>
+      <a href="Tabela de Itens 1.html">Projeto da Urna Eletrônica</a>
+    </nav>
+    <h1>Meus aprendizados em Matemática</h1>
+  </header>
+
+  <!-- ======= CARD DO CURRÍCULO ======= -->
+  <div class="container">
+
+    <h2>Matemática</h2>
+    <p>
+      Gosto muito de matemática em si, mas o que mais gosto na matemática é a lógica e satisfação ao resolver um exercício.
+    </p>
+
+    
+    <br>
+ <a href="index.html" class="btn-voltar">Voltar para disciplinas</a>
+  </section>
+</main>
+
+  <footer class="rodape">
+    <small>Feito por Larissa Koprowski Ferreira 💙</small>
+  </footer>
+
+  <script>
+    // ======= EFEITO DE PARTÍCULAS =======
+    const canvas = document.getElementById('particulas');
+    const ctx = canvas.getContext('2d');
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+
+    const particulas = [];
+    const quantidade = 70;
+    const cor = '#4682B4';
+
+    for (let i = 0; i < quantidade; i++) {
+      particulas.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        raio: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 1.2,
+        dy: (Math.random() - 0.5) * 1.2
+      });
+    }
+
+    function desenharParticulas() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = cor;
+      particulas.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.raio, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function atualizarParticulas() {
+      particulas.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > width) p.dx *= -1;
+        if (p.y < 0 || p.y > height) p.dy *= -1;
+      });
+    }
+
+    function animar() {
+      desenharParticulas();
+      atualizarParticulas();
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+
+    window.addEventListener('resize', () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    });
+  </script>
+
+</body>
+</html>

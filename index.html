@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Disciplinas - Larissa</title>
+
+  <style>
+    /* ===== reset / base ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; }
+
+    /* ===== cores e fontes (mesmo padrão pedido) ===== */
+    :root{
+      --bg: #ADD8E6;       /* fundo azul claro */
+      --primary: #87CEEB;  /* azul do topo */
+      --particle: #4682B4; /* partículas */
+      --accent: #0b3d91;   /* texto de destaque/links */
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--bg);
+      color: #000;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ===== canvas partículas (mesmo efeito) ===== */
+    canvas#particulas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* ===== topo / nav ===== */
+    .topo {
+      background: var(--primary);
+      padding: 22px 12px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      color: #fff;
+    }
+
+    .nav {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin: 8px 0 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.12);
+      transition: background 0.25s ease, transform 0.15s ease;
+      font-weight: 600;
+    }
+
+    .nav a:hover,
+    .nav a.ativo {
+      background: rgba(255,255,255,0.28);
+      transform: translateY(-2px);
+    }
+
+    .topo h1 {
+      color: #fff;
+      font-size: 1.6rem;
+      margin-top: 6px;
+    }
+
+    /* ===== container principal (card grid) ===== */
+    main.grade {
+      width: 92%;
+      max-width: 1100px;
+      margin: 34px auto;
+      padding: 26px;
+      background: rgba(255,255,255,0.75);
+      border-radius: 14px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      backdrop-filter: blur(3px);
+    }
+
+    main.grade h2 {
+      color: #003b5c;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      align-items: stretch;
+      width: 500;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ===== cada card é um link (botão) ===== */
+    .card-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      text-decoration: none;
+      background: rgba(255,255,255,0.6);
+      border-radius: 14px;
+      padding: 18px;
+      color: #002b48;
+      border: 3px solid var(--primary);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.10);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      cursor: pointer;
+    }
+
+    .card-btn:hover,
+    .card-btn:focus {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(70,130,180,0.28);
+      outline: none;
+    }
+
+.card-img {
+  width: 100%;
+  height: 140px; /* altura ideal para cards pequenos */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 2px solid var(--primary);
+  background: #fff2;
+  margin-bottom: 15px;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* preenche sem distorcer */
+  object-position: center; /* centraliza a parte importante */
+  border-radius: 10px;
+}    
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .card-desc {
+      color: #123;
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
+    /* botão visual dentro do card (opcional) */
+    .card-action {
+      margin-top: auto;
+      display: inline-block;
+      padding: 8px 12px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .card-action:hover { transform: translateY(-3px); background: #6fc2f0; }
+
+    /* ===== rodapé ===== */
+    .rodape {
+      text-align: center;
+      padding: 14px 10px;
+      margin-top: 22px;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* ===== responsividade ===== */
+    @media (max-width: 700px) {
+      .topo h1 { font-size: 1.3rem; }
+      main.grade { padding: 18px; margin: 20px auto; }
+      .card-img { height: 120px; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="particulas"></canvas>
+
+  <header class="topo">
+    <nav class="nav">
+      <a href="Principal.html">Menu Principal</a>
+      <a href="Hobbies.html">Meus Hobbies</a>
+      <a href="Currículo.html">Meu currículo</a>
+      <a href="index.html" class="ativo">Disciplinas</a>
+      <a href="Tabela de Itens 1.html">Projeto da Urna Eletrônica</a>
+    </nav>
+    <h1>Meus projetos em cada disciplina</h1>
+  </header>
+
+  <main class="grade">
+    <h2>Escolha uma disciplina</h2>
+
+  <section class="grid-cards">
+
+  <a class="card-btn" href="LGG.html">
+    <div class="card-img">
+      <img src="LGG.jpg" alt="Linguagens">
+    </div>
+    <div class="card-title">Linguagens e suas tecnologias</div>
+    <div class="card-desc">Português, Educação Física, Artes e Inglês.</div>
+    <span class="card-action">Abrir Linguagens</span>
+  </a>
+
+  <a class="card-btn" href="Matemática.html">
+    <div class="card-img">
+      <img src="Mat.webp" alt="Matemática">
+    </div>
+    <div class="card-title">Matemática e suas tecnologias</div>
+    <div class="card-desc">Cálculos, raciocínios e desafios.</div>
+    <span class="card-action">Abrir Matemática</span>
+  </a>
+
+  <a class="card-btn" href="Chs.html">
+    <div class="card-img">
+      <img src="chss.webp" alt="Humanas">
+    </div>
+    <div class="card-title">Ciências Humanas e Sociais Aplicadas</div>
+    <div class="card-desc">História, Sociologia, Filosofia e Geografia.</div>
+    <span class="card-action">Abrir Humanas</span>
+  </a>
+
+  <a class="card-btn" href="Cns.html">
+    <div class="card-img">
+      <img src="cn.jpg" alt="Natureza">
+    </div>
+    <div class="card-title">Ciências da Natureza e suas tecnologias</div>
+    <div class="card-desc">Física, Química e Biologia.</div>
+    <span class="card-action">Abrir Natureza</span>
+  </a>
+
+  <a class="card-btn" href="FormaçãoTécnicaeProfissional.html">
+    <div class="card-img">
+      <img src="iot.jpg" alt="Técnico">
+    </div>
+    <div class="card-title">Formação Técnica e Profissional</div>
+    <div class="card-desc">Internet das Coisas, Programação e Automação.</div>
+    <span class="card-action">Abrir Técnico</span>
+  </a>
+
+</section>
+
+</section>
+  </main>
+
+  <footer class="rodape">
+    <small>Feito por Larissa Koprowski Ferreira 💙</small>
+  </footer>
+
+  <script>
+    // ===== mesmo script de partículas usado nos exemplos anteriores =====
+    const canvas = document.getElementById('particulas');
+    const ctx = canvas.getContext('2d');
+
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+    canvas.width = w;
+    canvas.height = h;
+
+    const particulas = [];
+    const quantidade = 70;
+    const cor = getComputedStyle(document.documentElement).getPropertyValue('--particle').trim() || '#4682B4';
+
+    for (let i = 0; i < quantidade; i++) {
+      particulas.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 1.2,
+        dy: (Math.random() - 0.5) * 1.2
+      });
+    }
+
+    function desenharParticulas() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = cor;
+      particulas.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function atualizarParticulas() {
+      particulas.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > w) p.dx *= -1;
+        if (p.y < 0 || p.y > h) p.dy *= -1;
+      });
+    }
+
+    function animar() {
+      desenharParticulas();
+      atualizarParticulas();
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+
+    window.addEventListener('resize', () => {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w;
+      canvas.height = h;
+    });
+  </script>
+</body>
+</html>

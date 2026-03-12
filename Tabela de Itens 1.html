@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto Urna Eletrônica</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #ADD8E6;
+      color: #000;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* TOPO */
+    .topo {
+      background: #87CEEB;
+      padding: 20px 0;
+      text-align: center;
+      color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .topo h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* NAV */
+    .nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.18);
+      transition: 0.3s;
+    }
+
+    .nav a:hover,
+    .nav a.ativo {
+      background: rgba(255,255,255,0.35);
+    }
+
+    /* MAIN */
+    main.grade {
+      max-width: 1100px;
+      width: 92%;
+      margin: 40px auto;
+      background: rgba(255,255,255,0.85);
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      backdrop-filter: blur(4px);
+    }
+
+    h2, h3 {
+      color: #000;
+      margin-bottom: 16px;
+    }
+
+    /* ======= TABELA ESTILO NOVO ======= */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    thead {
+      background: #87CEEB;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f1f9ff;
+    }
+
+    /* Hover animado */
+    tbody tr {
+      transition: transform 0.22s ease, background-color 0.22s ease;
+    }
+
+    tbody tr:hover {
+      background: #d7eeff;
+      transform: translateY(-3px);
+    }
+
+    /* Links de compra */
+    a.compra-link {
+      color: #0b3d91;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    a.compra-link:hover {
+      text-decoration: underline;
+    }
+
+    /* MENU SECUNDÁRIO */
+    #menu {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    #menu h2 {
+      color: #000;
+    }
+
+    #menu ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    #menu ul li a {
+      color: #0b3d91;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+
+    #menu ul li a:hover {
+      background: #87CEEB;
+      color: white;
+    }
+
+    /* RODAPÉ */
+    .rodape {
+      background: #87CEEB;
+      color: white;
+      text-align: center;
+      padding: 12px 0;
+      margin-top: auto;
+      font-size: 0.9rem;
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.12);
+    }
+
+    /* RESPONSIVIDADE TABELA */
+    @media (max-width: 750px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        margin-bottom: 14px;
+        border: 1px solid #87CEEB;
+        border-radius: 10px;
+        padding: 12px;
+        background: #e8f6ff;
+      }
+
+      td {
+        padding-left: 45%;
+        position: relative;
+        text-align: right;
+        border-bottom: 1px solid rgba(11,61,145,0.08);
+      }
+
+      td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-weight: bold;
+        color: #0b3d91;
+        white-space: nowrap;
+      }
+
+      td:last-child {
+        border-bottom: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="particulas"></canvas>
+
+  <header class="topo">
+    <nav class="nav">
+      <a href="Principal.html">Menu Principal</a>
+      <a href="Hobbies.html">Meus Hobbies</a>
+      <a href="Currículo.html">Meu currículo</a>
+      <a href="index.html">Disciplinas</a>
+      <a href="Tabela de Itens 1.html" class="ativo">Projeto da Urna Eletrônica</a>
+    </nav>
+    <h1>Projeto Urna Eletrônica</h1>
+  </header>
+
+  <main class="grade">
+    <h3>Título do projeto: Urna eletrônica</h3>
+
+
+    <h2>Parte 1 – Tabela de Materiais</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nº</th>
+          <th>Nome do componente</th>
+          <th>Quantidade</th>
+          <th>Função no circuito</th>
+          <th>Valor</th>
+          <th>Link ou código de compra</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td data-label="Nº">1</td>
+          <td data-label="Nome do componente">Microcontrolador ESP32</td>
+          <td data-label="Quantidade">1</td>
+          <td data-label="Função no circuito">Microcontrolador que processa dados, controla entradas e saídas e permite conexão via Wi-Fi e Bluetooth.</td>
+          <td data-label="Valor">R$ 43,67</td>
+          <td data-label="Link ou código de compra">
+            <a class="compra-link" href="https://www.mercadolivre.com.br/placa-wifi-e-bluetooth-esp32-doit-devkit-com-esp32wroom32/up/MLBU1359112583#polycard_client=recommendations_home_navigation-recommendations&reco_backend=machinalis-homes-univb-equivalent-offer&reco_client=home_navigation-recommendations&reco_item_pos=1&reco_backend_type=function&reco_id=93fb50bc-dfbb-4bc1-8e5b-0cf1ead5f33f&wid=MLB2860541036&sid=recos&c_id=/home/navigation-recommendations/element&c_uid=76dedc07-6465-49f5-8141-38c024bdca22" target="_blank" rel="noopener noreferrer">Comprar</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td data-label="Nº">2</td>
+          <td data-label="Nome do componente">Fios de conexão</td>
+          <td data-label="Quantidade">10</td>
+          <td data-label="Função no circuito">Fazer ligações entre componentes</td>
+          <td data-label="Valor">R$ 7,50</td>
+          <td data-label="Link ou código de compra">
+            <a class="compra-link" href="https://www.robocore.net/cabo/jumpers-macho-macho-x40-unidades?gad_source=1&gad_campaignid=16517456855&gclid=CjwKCAiA55rJBhByEiwAFkY1QI8AAn1dw3MEOwfb9ous3HPQxuGglpyk7lbAMM1COP8pWNgMJVVMoxoChX0QAvD_BwE" target="_blank" rel="noopener noreferrer">Comprar</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td data-label="Nº">3</td>
+          <td data-label="Nome do componente">Display LCD</td>
+          <td data-label="Quantidade">1</td>
+          <td data-label="Função no circuito">Mostrar dados de leitura</td>
+          <td data-label="Valor">R$ 29,90</td>
+          <td data-label="Link ou código de compra">
+            <a class="compra-link" href="https://www.eletrogate.com/display-lcd-16x2-i2c-backlight-azul?utm_source=Site&utm_medium=GoogleMerchant&utm_campaign=GoogleMerchant&gad_source=1&gad_campaignid=20223015315&gclid=CjwKCAiA55rJBhByEiwAFkY1QLBm045lPdOfCFMp8F7_aAuCjWW_X1U5Dbtb46nc1G6i0Wraw9uzQBoC2ooQAvD_BwE" target="_blank" rel="noopener noreferrer">Comprar</a>
+          </td>
+        </tr>
+
+        <tr>
+          <td data-label="Nº">4</td>
+          <td data-label="Nome do componente">Teclado matricial 4x4</td>
+          <td data-label="Quantidade">1</td>
+          <td data-label="Função no circuito">Dispositivo de entrada com 16 teclas usado para digitar comandos ou números.</td>
+          <td data-label="Valor">R$ 22,10</td>
+          <td data-label="Link ou código de compra">
+            <a class="compra-link" href="https://www.piscaled.com.br/teclado-matricial-rigido-4x4-16-teclas?utm_source=Site&utm_medium=GoogleMerchant&utm_campaign=GoogleMerchant&gad_source=1&gad_campaignid=19749890616&gclid=CjwKCAiA55rJBhByEiwAFkY1QORdOH4YAvYTzzz04evpyE5nNJ2Yw2-bLRHukc1779ZH2lw3ySQR2xoC1JcQAvD_BwE" target="_blank" rel="noopener noreferrer">Comprar</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+
+  <footer class="rodape">
+    <small>Feito por Larissa Koprowski Ferreira 💙</small>
+  </footer>
+
+  <!-- PARTÍCULAS -->
+  <script>
+    const canvas = document.getElementById('particulas');
+    const ctx = canvas.getContext('2d');
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    canvas.width = width;
+    canvas.height = height;
+
+    const particulas = [];
+    const total = 70;
+    const cor = "#4682B4";
+
+    for (let i = 0; i < total; i++) {
+      particulas.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 1,
+        dy: (Math.random() - 0.5) * 1
+      });
+    }
+
+    function desenhar() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = cor;
+
+      particulas.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function atualizar() {
+      particulas.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > width) p.dx *= -1;
+        if (p.y < 0 || p.y > height) p.dy *= -1;
+      });
+    }
+
+    function loop() {
+      desenhar();
+      atualizar();
+      requestAnimationFrame(loop);
+    }
+
+    // ajustar ao redimensionar
+    window.addEventListener('resize', () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    });
+
+    loop();
+  </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, Helvetica, sans-serif; background: #f8fafc; }
+
+.topo { padding: 24px; text-align: center; background: #0b3d91; color: #fff; }
+.nav { display: flex; gap: 16px; justify-content: center; margin-bottom: 12px; }
+.nav a { color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+.nav a:hover, .nav a.ativo { background: rgba(255,255,255,.15); }
+
+/*
+  EFEITO HOVER
+  - Mudamos transform, sombra e borda para dar sensação de profundidade.
+  - transition deixa a mudança suave (sem "trancos").
+*/
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  padding: 24px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 24px rgba(0,0,0,.15);
+  border-color: #0b3d91;
+}
+.card h2 { margin-bottom: 8px; color: #0b3d91; }
+.card p  { color: #334155; }
+
+.rodape { text-align: center; padding: 16px; color: #4b5563; }

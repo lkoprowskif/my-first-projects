@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Principal - Larissa Koprowski Ferreira</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #ADD8E6;
+      color: #000;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ======= CANVAS DAS PARTÍCULAS ======= */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    /* ======= TOPO / MENU ======= */
+    .topo {
+      background: #87CEEB;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .nav {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.3s ease;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .nav a:hover,
+    .nav a.ativo {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .topo h1 {
+      color: #fff;
+      font-size: 1.8rem;
+    }
+
+    /* ======= IMAGEM DE DESTAQUE ======= */
+    .banner {
+      width: 100%;
+      height: 70vh; /* ocupa 70% da altura da janela */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-bottom: 4px solid #87CEEB;
+    }
+
+    /* ======= CONTEÚDO PRINCIPAL ======= */
+    .principal {
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .intro h2 {
+      color: #000;
+      margin-bottom: 16px;
+      font-size: 1.8rem;
+    }
+
+    .intro p {
+      color: #000;
+      max-width: 700px;
+      margin: 0 auto 24px auto;
+      font-size: 1.05rem;
+    }
+
+    /* ======= RODAPÉ ======= */
+    .rodape {
+      text-align: center;
+      padding: 16px;
+      color: #000;
+      font-size: 14px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .intro h2 {
+        font-size: 1.5rem;
+      }
+      .intro p {
+        font-size: 0.95rem;
+      }
+      .banner {
+        height: 50vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="particulas"></canvas>
+
+  <header class="topo">
+    <nav class="nav">
+      <a href="Principal.html" class="ativo">Menu Principal</a>
+      <a href="Hobbies.html">Meus Hobbies</a>
+      <a href="Currículo.html">Meu Currículo</a>
+      <a href="index.html">Disciplinas</a>
+      <a href="Tabela de Itens 1.html">Projeto da Urna Eletrônica</a>
+    </nav>
+    <h1>Bem-vindo(a) à minha Página!</h1>
+  </header>
+
+  <!-- ======= SEÇÃO DE IMAGEM ======= -->
+  <section 
+    class="banner" 
+    style="background-image: url(Image.jpg)">
+  </section>
+
+  <main class="principal">
+    <section class="intro">
+      <h2>Olá! 👋 Eu sou a Larissa Koprowski Ferreira</h2>
+      <p>
+        Estudo <strong>Internet das Coisas (IoT)</strong> no Senac e tenho interesse em 
+        <strong>programação</strong>, <strong>automação</strong> e <strong>tecnologia</strong>.
+      </p>
+      <p>
+        Aqui você encontra informações sobre mim, meus estudos e meus projetos. 💡
+      </p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <small>Feito por Larissa Koprowski Ferreira 💙</small>
+  </footer>
+
+  <script>
+    // ======= EFEITO DE PARTÍCULAS =======
+    const canvas = document.getElementById('particulas');
+    const ctx = canvas.getContext('2d');
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+
+    const particulas = [];
+    const quantidade = 70;
+    const cor = '#4682B4'; // cor mais escura (#4682B4 = steelblue)
+
+    for (let i = 0; i < quantidade; i++) {
+      particulas.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        raio: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 1.2,
+        dy: (Math.random() - 0.5) * 1.2
+      });
+    }
+
+    function desenharParticulas() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = cor;
+      particulas.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.raio, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function atualizarParticulas() {
+      particulas.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > width) p.dx *= -1;
+        if (p.y < 0 || p.y > height) p.dy *= -1;
+      });
+    }
+
+    function animar() {
+      desenharParticulas();
+      atualizarParticulas();
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+
+    window.addEventListener('resize', () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    });
+  </script>
+</body>
+</html>
